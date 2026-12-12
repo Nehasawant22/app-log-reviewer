@@ -23,6 +23,15 @@ public class LogReviewController {
 	@Autowired
 	LogReviewServiceImpl logReviewService;
 	
+	
+	/**
+	 * Accepts a log file and return structured AI analysis
+	 * reads the uploaded file, extracts error information,
+	 * analyzes error using Ollama, and return JSON.
+	 *  @param file uploaded application log file
+	 *  @return HTTP response containing structured log analysis
+	 *  @throws IOException if the uploaded file cannot be read
+	 */
 	@PostMapping(value="/upload", consumes= MediaType.MULTIPART_FORM_DATA_VALUE, 
 			produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<LogRevieResponse> uploadFile(@RequestParam("file") MultipartFile file) throws IOException {
